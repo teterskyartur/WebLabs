@@ -1,0 +1,15 @@
+node_modules/
+.env
+.DS_Store
+*.log
+logs.txt
+perf-test-data/
+source_19/
+project_19/
+backup_19/
+backup_19.zip
+data_19.txt
+student_19.txt
+sync_report_19.txt
+processed_19.txt
+report_19.json

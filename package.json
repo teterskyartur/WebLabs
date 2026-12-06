@@ -1,0 +1,43 @@
+{
+  "name": "nodejs-labs",
+  "version": "1.0.0",
+  "description": "Лабораторные работы 11-16 по Node.js (вариант 19)",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "lr11": "node index.js",
+    "lr12": "node lab12/index.js --demo",
+    "lr12:demo": "node lab12/event-loop-demo.js",
+    "lr13:callbacks": "node test-callbacks.js",
+    "lr13:promises": "node test-promises.js",
+    "lr13:mixed": "node test-mixed.js",
+    "lr13:perf": "node performance-test.js",
+    "lr14:task1": "node task1.js",
+    "lr14:task2": "node task2.js",
+    "lr14:task3": "node task3.js",
+    "lr14:task4": "node task4.js",
+    "lr14:task5": "node task5.js",
+    "lr15": "node lab15/server.js",
+    "lr16": "node lab16/server.js"
+  },
+  "keywords": ["nodejs", "koa", "express", "labs"],
+  "author": "Тетерский Артур Сергеевич",
+  "license": "MIT",
+  "dependencies": {
+    "@koa/router": "^13.1.0",
+    "archiver": "^7.0.1",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "express-validator": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "multer": "^1.4.5-lts.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
