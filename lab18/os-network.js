@@ -10,6 +10,7 @@ function maskMac(mac) {
 }
 
 function isInternal(address) {
+  if (!address || !address.address) return false;
   return address.internal
     || address.address.startsWith('127.')
     || address.address === '::1'
@@ -21,17 +22,17 @@ const interfaces = os.networkInterfaces();
 let mainInterface = null;
 
 for (const [name, addresses] of Object.entries(interfaces)) {
-  const ipv4 = addresses.find((a) => a.family === 'IPv4') || {};
+  const ipv4 = addresses.find((a) => a.family === 'IPv4');
   const ipv6 = addresses.find((a) => a.family === 'IPv6');
-  const internal = isInternal(ipv4);
+  const internal = isInternal(ipv4) || isInternal(ipv6);
 
   console.log(`Интерфейс: ${name}`);
-  console.log(`IPv4: ${ipv4.address || 'нет'}`);
+  console.log(`IPv4: ${ipv4 ? ipv4.address : 'нет'}`);
   if (ipv6) console.log(`IPv6: ${ipv6.address}`);
-  console.log(`MAC: ${maskMac(ipv4.mac)}`);
+  console.log(`MAC: ${maskMac(ipv4 && ipv4.mac)}`);
   console.log(`Внутренний: ${internal ? 'да' : 'нет'}`);
 
-  if (!internal && ipv4.address && !mainInterface) {
+  if (ipv4 && !internal && !mainInterface) {
     mainInterface = { name, address: ipv4.address };
   }
 }
