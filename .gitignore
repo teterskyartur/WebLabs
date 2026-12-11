@@ -13,3 +13,8 @@ student_19.txt
 sync_report_19.txt
 processed_19.txt
 report_19.json
+lab20/access.log
+lab21/students.csv
+lab21/students-async.csv
+lab21/timeout.csv
+my-app/
