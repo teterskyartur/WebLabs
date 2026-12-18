@@ -1,0 +1,37 @@
+name: lab24-ci
+
+on:
+  push:
+    paths:
+      - 'lab24/**'
+  pull_request:
+    paths:
+      - 'lab24/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab24
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Syntax check (node --check)
+        run: |
+          find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+
+      - name: Run tests
+        run: node --test tests
+
+      - name: Build Docker image
+        run: docker build -f docker/Dockerfile -t lab24:ci .
