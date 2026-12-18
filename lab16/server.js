@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const cors = require('cors');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
@@ -15,6 +17,11 @@ const JWT_SECRET = 'lab16-secret-key';
 const CACHE_TTL = 5 * 60 * 1000; 
 
 const STUDENT = { name: 'Тетерский Артур Сергеевич', group: '478', variant: 19 };
+const LOG_FILE = path.join(__dirname, 'operations.log');
+
+function logToFile(line) {
+  fs.appendFileSync(LOG_FILE, `${line}\n`);
+}
 
 app.use(cors());
 app.use(compression());
@@ -25,7 +32,9 @@ app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
     const ts = new Date().toISOString().replace('T', ' ').slice(0, 19);
-    console.log(`[${ts}] ${req.method} ${req.path} ${res.statusCode} - ${Date.now() - start}ms`);
+    const line = `[${ts}] ${req.method} ${req.path} ${res.statusCode} - ${Date.now() - start}ms`;
+    console.log(line);
+    logToFile(line);
   });
   next();
 });
