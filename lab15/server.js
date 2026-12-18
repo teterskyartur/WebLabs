@@ -35,6 +35,15 @@ app.use(async (ctx, next) => {
 
 app.use(bodyParser());
 
+async function authMiddleware(ctx, next) {
+  if (!ctx.get('Authorization')) {
+    ctx.status = 401;
+    ctx.body = { error: 'Требуется заголовок Authorization', status: 401 };
+    return;
+  }
+  await next();
+}
+
 const mainRouter = new Router();
 
 mainRouter.get('/', (ctx) => {
@@ -53,12 +62,7 @@ mainRouter.get('/', (ctx) => {
 </html>`;
 });
 
-mainRouter.get('/protected', (ctx) => {
-  if (!ctx.get('Authorization')) {
-    ctx.status = 401;
-    ctx.body = { error: 'Требуется заголовок Authorization', status: 401 };
-    return;
-  }
+mainRouter.get('/protected', authMiddleware, (ctx) => {
   ctx.body = { message: 'Доступ разрешён', user: FIO };
 });
 
@@ -77,6 +81,16 @@ const usersRouter = new Router({ prefix: '/api/users' });
 
 usersRouter.get('/', (ctx) => {
   ctx.body = users;
+});
+
+usersRouter.get('/:id', (ctx) => {
+  const user = users.find((u) => u.id === Number(ctx.params.id));
+  if (!user) {
+    ctx.status = 404;
+    ctx.body = { error: 'Пользователь не найден', status: 404 };
+    return;
+  }
+  ctx.body = user;
 });
 
 usersRouter.post('/', (ctx) => {
