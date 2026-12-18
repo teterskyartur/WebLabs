@@ -1,0 +1,16 @@
+{
+  "name": "my-cli",
+  "version": "1.0.0",
+  "description": "CLI-приложение (лабораторная работа №17, экспертный уровень)",
+  "type": "commonjs",
+  "main": "bin/my-cli.js",
+  "bin": {
+    "my-cli": "bin/my-cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests"
+  },
+  "keywords": ["cli", "nodejs", "lab17"],
+  "author": "Тетерский Артур Сергеевич",
+  "license": "MIT"
+}
