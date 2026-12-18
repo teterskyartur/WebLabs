@@ -1,7 +1,7 @@
 {
   "name": "nodejs-labs",
   "version": "1.0.0",
-  "description": "Лабораторные работы 11-16 по Node.js (вариант 19)",
+  "description": "Лабораторные работы 11-19 по Node.js (вариант 19)",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
@@ -19,7 +19,16 @@
     "lr14:task4": "node task4.js",
     "lr14:task5": "node task5.js",
     "lr15": "node lab15/server.js",
-    "lr16": "node lab16/server.js"
+    "lr16": "node lab16/server.js",
+    "lr18": "node lab18/os-info.js",
+    "lr18:resources": "node lab18/os-resources.js",
+    "lr18:network": "node lab18/os-network.js",
+    "lr18:monitor": "node lab18/os-monitor.js",
+    "lr19": "node lab19/events-basic.js",
+    "lr19:once": "node lab19/events-once.js",
+    "lr19:class": "node lab19/events-class.js",
+    "lr19:advanced": "node lab19/events-advanced.js",
+    "lr19:bus": "node lab19/event-bus.js"
   },
   "keywords": ["nodejs", "koa", "express", "labs"],
   "author": "Тетерский Артур Сергеевич",
